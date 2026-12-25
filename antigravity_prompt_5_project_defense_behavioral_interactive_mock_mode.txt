@@ -1,0 +1,24 @@
+Now build the final module (`src/data/projectDefenseData.ts`) and add interactive study tools to make this a complete, standalone 25+ LPA interview prep platform.
+
+1. `src/data/projectDefenseData.ts`:
+   - **STAR-L Project Deep Dives** for every major bullet on Ajay's resume:
+     * **Wipro Technologies**: Defending "10+ REST APIs", "3+ legacy Python workflows modernized", "20% SQL query optimization", and "RBAC security". Include metrics, exact bottlenecks solved, and "What would you do differently at 10x scale?".
+     * **Saral ERP Solutions**: Defending payment integration, idempotency, handling failed transactions, and migrating legacy ASP.NET Web Forms concepts to modern ASP.NET Core.
+     * **CollabBox**: Full architecture defense (Multi-tenancy data isolation, Auth flow, SQL Server schema design, React + TypeScript state sync).
+     * **IntelliApply**: Agentic AI defense (Why LangGraph over linear scripts, prompt versioning, latency handling, hallucinations mitigation).
+
+2. **Interactive Flashcard / Active Recall Mode** (`src/components/MockInterviewModal.tsx`):
+   - A "Start 25+ LPA Mock Drill" button in the header.
+   - Randomly selects a question from any module the user checks (including **DSA Patterns, C#/.NET, Python, AI/RAG, SQL, React, and System Design**).
+   - Shows the question + a countdown timer (2–5 mins to simulate real interview pressure).
+   - "Reveal Senior Answer, Diagram & Traps" button so the user can self-grade and update mastery status immediately.
+
+3. **Smart 60-Day Study Roadmap View** (`src/components/RoadmapView.tsx`):
+   - A visual timeline fully contained inside this single app (no external spreadsheets needed).
+   - Week-by-week checklist showing exact daily split (e.g., 1.5 hrs DSA Pattern inside `DsaHubView` + 1.5 hrs Core/System Design/AI/Python inside this app + 30 mins Mock Drill).
+
+4. Final Polish:
+   - Ensure the app compiles with zero TypeScript errors (`npm run build`).
+   - Verify all Mermaid diagrams have a graceful error fallback UI in case of syntax edge cases.
+   - Ensure every external LeetCode and YouTube link opens cleanly in a new tab with `target="_blank" rel="noopener noreferrer"`.
+   - Ensure the layout is fully responsive and comfortable for reading long technical architectures.

@@ -1,0 +1,79 @@
+You are now performing the final refinement pass on the 25+ LPA Interview Preparation Platform. Do NOT remove any existing deep data, Mermaid diagrams, DSA links, or YouTube resources. Implement the following three upgrades across the entire application:
+
+==================================================
+PART 1: ADD TRUE 0 -> 1 BEGINNER FOUNDATIONS & TIER TAGS
+==================================================
+Right now, the app jumps straight to intermediate/senior depth. Update the schema, filters, and content so someone starting from absolute zero can progress cleanly to 25+ LPA without leaving the app:
+
+1. **Update `src/types/study.ts`**:
+   - Add `level: 'Beginner' | 'Intermediate' | 'Advanced (25+ LPA)'` to `Topic`, `DsaProblem`, and `DsaPattern` (if not already present).
+   - Add an optional `foundations?: { mentalModel: string; coreSyntax: string; commonMistake: string }` block to `Topic` so every module includes a plain-English 0->1 primer.
+   - Upgrade `videoResources` type on every `Topic` and `DsaPattern` to support popularity ranking:
+     ```ts
+     videoResources?: {
+       title: string;
+       channel: string;
+       url: string;
+       duration?: string;
+       popularityRank?: number; // 1 = Most popular / highest ROI
+       viewsEstimate?: string;  // e.g., "2.4M views", "850K views"
+       level?: 'Beginner' | 'Intermediate' | 'Advanced';
+     }[];
+     ```
+
+2. **Add a Dedicated "Module 0: CS & Programming Foundations (0 → 1)" (`src/data/foundationsData.ts`)**:
+   Populate concise, high-clarity beginner topics with simple visual Mermaid diagrams and runnable minimal examples (C# / Python / SQL / JS):
+   - **Programming Basics**: Variables, loops, conditionals, functions, recursion basics, and standard I/O.
+   - **OOP from Scratch**: Classes, objects, encapsulation, inheritance, polymorphism, abstraction (with real-world analogies before jumping to SOLID/DI).
+   - **Big-O & Basic Data Structures**: What an array, linked list, stack, queue, hash map, and tree are—plus how to count time & space complexity (`O(1)`, `O(log n)`, `O(n)`, `O(n log n)`, `O(n^2)`).
+   - **SQL & Web Fundamentals**: `SELECT`, `WHERE`, `JOIN`, `GROUP BY`, Primary vs Foreign keys, HTTP methods (`GET`, `POST`, `PUT`, `DELETE`), status codes, and JSON.
+   - **Git & Debugging Basics**: `clone`, `status`, `add`, `commit`, `push`, `branch`, reading stack traces, and breakpoints in VS Code.
+
+3. **Global Difficulty Filter & Badges**:
+   - Render crisp, restrained text badges on every topic card, sidebar item, and DSA row:
+     * `Beginner`
+     * `Intermediate`
+     * `Advanced · 25+ LPA`
+   - Add a quick filter bar at the top of the Sidebar and inside `DsaHubView.tsx` so the user can toggle `[All] [Beginner] [Intermediate] [Advanced]`.
+   - Ensure each existing module (Backend, DB, Frontend, Python, AI/RAG, System Design, Cloud) begins with at least one `Beginner` primer or `foundations` block before diving into internals.
+
+==================================================
+PART 2: POPULARITY-RANKED YOUTUBE LINKS FOR EVERY TOPIC
+==================================================
+Go through EVERY topic in `foundationsData.ts`, `backendData.ts`, `databaseData.ts`, `frontendData.ts`, `pythonData.ts`, `aiData.ts`, `systemDesignData.ts`, `cloudDevOpsData.ts`, and `dsaData.ts`:
+
+1. Ensure EVERY single topic has **2 to 3 YouTube video links** ordered strictly by **popularity & community trust** (`popularityRank: 1` first):
+   - **Rank #1**: The most-viewed, gold-standard explanation for that exact topic (e.g., ByteByteGo, NeetCode, Striver / takeUforward, Corey Schafer, freeCodeCamp, Fireship, Programming with Mosh, Hussein Nasser, Nick Chapsas, Milan Jovanović, Gaurav Sen, StatQuest, Karpathy, LangChain).
+   - **Rank #2**: A strong secondary deep-dive or practical walkthrough.
+   - **Rank #3** (optional): An interview-focused or 10x scale breakdown.
+   - Always use real, verifiable YouTube video URLs or exact targeted YouTube search query URLs (`https://www.youtube.com/results?search_query=...`) if an exact video ID might be dead—never invent fake broken video IDs.
+
+2. **UI Rendering in `TopicView.tsx` and `DsaHubView.tsx`**:
+   - Display a compact **"Top Videos (By Popularity)"** list inside every topic.
+   - Show the rank badge (`#1 Most Popular`, `#2`), channel name, duration (if available), views estimate, and level tag (`Beginner` / `Intermediate` / `Advanced`) so the user immediately knows which video to click first.
+   - Every video link must open cleanly in a new tab (`target="_blank" rel="noopener noreferrer"`).
+
+==================================================
+PART 3: RAW, PROFESSIONAL UI OVERHAUL (REMOVE "AI SLOP" LOOK)
+==================================================
+The current styling looks too stereotypically AI-generated (heavy purple/indigo glows, neon gradients, overly rounded glassmorphism cards, excessive shadows). Refactor Tailwind classes and `index.css` to look like a **raw, utilitarian, high-signal engineering tool** (inspired by **Linear / Vercel Docs / GitHub Dark / Stripe Docs**):
+
+1. **Color Palette Reset**:
+   - **Remove**: All `bg-gradient-to-r`, purple/indigo/pink glows, `backdrop-blur`, heavy `shadow-indigo-*` / `shadow-lg`, and saturated neon borders.
+   - **Use instead**:
+     * App background: `#0A0A0B` (near-black charcoal, not blue-tinted slate)
+     * Sidebar & panels: `#111113`
+     * Card surface: `#141416` with crisp `1px solid #262629` hairline borders (flat, zero drop-shadow)
+     * Primary text: `#EDEDEF`
+     * Secondary / muted text: `#8E8E93`
+     * Single restrained accent color: Crisp neutral white/zinc buttons (`#EDEDEF` bg with `#0A0A0B` text for primary actions) and subtle semantic status dots only (muted green `#22C55E` for Mastered/Easy, muted amber `#D97706` for In Progress/Medium, muted crimson `#EF4444` for Hard/Trap).
+
+2. **Typography & Spacing**:
+   - Use crisp `Inter` (or system sans) for UI prose with slightly tighter heading tracking (`tracking-tight`), and `JetBrains Mono` / `monospace` for code, complexity tags, metrics, video rank badges, and keyboard shortcuts (`Ctrl+K`).
+   - Tighten border radii from puffy `rounded-2xl` / `rounded-3xl` down to sharp, technical `rounded-md` or `rounded-lg`.
+   - Use subtle `border-b` hairline dividers instead of nested floating boxes everywhere.
+
+3. **Clean Verification**:
+   - Keep Mermaid diagrams styled in neutral dark monochrome (`theme: 'dark'`, custom flat `#141416` nodes, `#3F3F46` borders, `#EDEDEF` text).
+   - Keep all existing functionality (localStorage mastery tracking, Ctrl+K search, YouTube cards, LeetCode links, Dual C#/Python code tabs, Mock Interview Timer, 60-Day Roadmap) intact.
+   - Run `npm run build` at the end and fix any TypeScript or Tailwind issues so the project builds cleanly.

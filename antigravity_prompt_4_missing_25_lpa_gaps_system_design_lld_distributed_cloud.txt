@@ -1,0 +1,25 @@
+Now populate `src/data/systemDesignData.ts` and `src/data/cloudDevOpsData.ts`. This is the most critical module for clearing a 25+ LPA bar because these are the exact topics **NOT deeply represented on Ajay's resume** that interviewers will heavily grill him on.
+
+1. `src/data/systemDesignData.ts`:
+   - **High-Level Design (HLD) Blueprint & Estimation**:
+     * The 4-Step Interview Framework: Functional/Non-Functional Req -> Back-of-the-envelope Estimation (QPS, Storage, Bandwidth) -> High-Level Architecture Diagram -> Deep Dive & Bottlenecks.
+     * Case Study 1: Design **CollabBox** at Scale (Collaborative Productivity Platform — Real-time updates via WebSockets/SignalR, CRDTs/OT basics, Redis Pub/Sub).
+     * Case Study 2: Design a **Rate Limiter** (Token Bucket, Leaky Bucket, Fixed/Sliding Window, Redis Lua scripts for atomicity).
+     * Case Study 3: Design a **Distributed Notification / Payment System** (tie to Saral ERP — Idempotency keys, Outbox Pattern, Dead Letter Queues, Webhook retries with Exponential Backoff).
+   - **Distributed Systems Core Patterns**:
+     * CAP Theorem & PACELC Theorem (real examples: CP vs AP systems).
+     * Consistent Hashing (Virtual nodes, minimizing rebalancing).
+     * Caching Strategies: Cache-Aside, Write-Through, Write-Back, Cache Stampede (Thundering Herd) & mitigation (Mutex/Probabilistic Early Expiration).
+     * Asynchronous Messaging: Message Queues (RabbitMQ) vs Event Streaming (Kafka) — Consumer Groups, Partitions, At-least-once vs Exactly-once delivery.
+   - **Low-Level Design (LLD) & Design Patterns**:
+     * SOLID Principles with concrete C# / TypeScript refactoring examples.
+     * Essential Interview Patterns: Strategy, Factory, Decorator, Observer, Repository + Unit of Work.
+     * Concurrency in LLD: Thread-safe Singleton, Locks, Semaphores, Optimistic concurrency control (`RowVersion` in SQL Server).
+
+2. `src/data/cloudDevOpsData.ts` (Bridging the Azure AZ-900 gap to Production Readiness):
+   - **Docker & Containerization Internals**: Image layers, Multi-stage builds for .NET & React, Volumes, Docker Networking, Why containers != VMs.
+   - **Kubernetes (K8s) Fundamentals**: Pods, Deployments, Services (ClusterIP, NodePort, LoadBalancer), Ingress, HPA (Horizontal Pod Autoscaling), Liveness vs Readiness probes.
+   - **Observability & Production Debugging**: The 3 Pillars (Logs, Metrics, Distributed Tracing with OpenTelemetry), Structured Logging (Serilog), Debugging high CPU/Memory leaks in production.
+   - **CI/CD & Zero-Downtime Deployments**: Blue-Green vs Canary vs Rolling deployments in Azure DevOps / GitHub Actions.
+
+Include detailed Mermaid architecture diagrams for every HLD case study and distributed system pattern.

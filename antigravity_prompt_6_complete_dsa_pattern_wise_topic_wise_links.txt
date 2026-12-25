@@ -1,0 +1,38 @@
+Add a complete, standalone **Data Structures & Algorithms (DSA)** module to the app (`src/data/dsaData.ts` and `src/components/DsaHubView.tsx`) and add it to the Sidebar Navigation as "Module 8: DSA Mastery (Patterns & Topics)".
+
+CRITICAL REQUIREMENTS:
+1. **Dual View Switcher**:
+   At the top of `DsaHubView.tsx`, build a prominent toggle switch:
+   - **Mode A: Pattern-Wise** (Recommended for 25+ LPA smart prep — learn the template once, solve 5-8 problems).
+   - **Mode B: Topic-Wise** (Arrays, Strings, Linked Lists, Trees, Graphs, Dynamic Programming, Heaps, Tries, Bit Manipulation).
+
+2. **Visual Learning & Graphical Examples**:
+   Every single Pattern and Topic MUST include:
+   - A **Mermaid.js or custom SVG visual diagram** showing a step-by-step dry run (e.g., sliding window pointers `L` and `R` moving across an array, or BFS queue/DFS recursion tree).
+   - **"When to Recognize This Pattern"** cheat sheet (Keywords in interview prompts).
+   - **Reusable Code Template** in **both Python and C#** (using a quick tab toggle inside the code viewer).
+   - **Curated YouTube Explanation Video Link** for the pattern (e.g., NeetCode, Striver / takeUforward, Aditya Verma) rendered as an interactive embedded/external link card.
+
+3. **Rich Problem Table with Direct Links**:
+   For every pattern/topic, populate a structured table of high-frequency 25+ LPA problems (aim for 4-6 essential problems per pattern, covering Easy -> Medium -> Hard) with:
+   - Problem Title & Difficulty Badge (`Easy`, `Medium`, `Hard`)
+   - **Direct Solve Link** (clickable button opening LeetCode / NeetCode / GeeksforGeeks in a new tab)
+   - **Direct Video Solution Link** (clickable YouTube link for that specific problem)
+   - Key Trick / Optimal Time & Space Complexity (e.g., `O(n) Time, O(1) Space`)
+   - Status Checkbox (`Solved` / `Revisit` / `Todo`) persisted in `localStorage`.
+
+4. **Patterns to Populate in `src/data/dsaData.ts`**:
+   - **Pattern 1: Two Pointers & Fast/Slow Pointers** (Valid Palindrome, 3Sum, Container With Most Water, Linked List Cycle II, Trapping Rain Water)
+   - **Pattern 2: Sliding Window (Fixed & Variable)** (Best Time to Buy/Sell Stock, Longest Substring Without Repeating Characters, Minimum Window Substring, Fruit Into Baskets)
+   - **Pattern 3: Binary Search on Answers** (Search in Rotated Sorted Array, Koko Eating Bananas, Capacity To Ship Packages, Median of Two Sorted Arrays)
+   - **Pattern 4: Monotonic Stack & Queue** (Valid Parentheses, Daily Temperatures, Next Greater Element, Largest Rectangle in Histogram)
+   - **Pattern 5: Prefix Sum & Hashing** (Two Sum, Subarray Sum Equals K, Contiguous Array, Product of Array Except Self)
+   - **Pattern 6: Trees (DFS / BFS / LCA)** (Invert Binary Tree, Level Order Traversal, Lowest Common Ancestor, Diameter of Binary Tree, Serialize/Deserialize Binary Tree)
+   - **Pattern 7: Graphs (BFS, DFS, Topological Sort, Dijkstra)** (Number of Islands, Rotting Oranges, Course Schedule I & II, Network Delay Time, Word Ladder)
+   - **Pattern 8: Heaps / Top-K Elements** (Kth Largest Element, Top K Frequent Elements, Merge K Sorted Lists, Find Median from Data Stream)
+   - **Pattern 9: Backtracking & Recursion** (Subsets, Permutations, Combination Sum, N-Queens, Word Search)
+   - **Pattern 10: Dynamic Programming (1D, 2D, Knapsack, LIS)** (Climbing Stairs, House Robber, Coin Change, Longest Common Subsequence, Longest Increasing Subsequence, Edit Distance)
+   - **Pattern 11: Intervals & Greedy** (Merge Intervals, Insert Interval, Non-overlapping Intervals, Meeting Rooms II, Jump Game)
+   - **Pattern 12: Tries & Union-Find (DSU)** (Implement Trie, Word Search II, Number of Connected Components, Redundant Connection)
+
+Add a **DSA Progress Bar** inside the view showing total solved by Easy/Medium/Hard and by Pattern.

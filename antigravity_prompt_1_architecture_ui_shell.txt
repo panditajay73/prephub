@@ -1,0 +1,43 @@
+You are a Principal Full-Stack Architect building a personal, high-density, 25+ LPA Software Engineering Interview Preparation Hub for Ajay Pandey.
+
+GOAL:
+Create the core application shell, design system, navigation, progress tracker, and interactive diagram engine using React, TypeScript, Vite, Tailwind CSS, Lucide React, and Recharts (or Mermaid.js / custom SVG architecture diagrams).
+
+TECH STACK TO INSTALL & CONFIGURE:
+- React 18 + TypeScript + Vite
+- Tailwind CSS (Dark mode default: slate-950 background, slate-900 cards, indigo-500 / emerald-400 accents for high readability during long study sessions)
+- lucide-react (icons)
+- mermaid (for rendering sequence diagrams, architecture flowcharts, and ERDs dynamically)
+- recharts (for visualizing mastery progress, interview weightage, and performance trade-off charts like Latency vs Throughput)
+- prismjs or react-syntax-highlighter (for crisp C#, TypeScript, SQL, and Python code blocks)
+
+CORE FEATURES TO BUILD IN THIS STEP:
+1. Sidebar Navigation & Mastery Tracker:
+   - Categorized learning modules:
+     * Module 1: Resume Deep-Dive (C# / ASP.NET Core / EF Core)
+     * Module 2: Frontend Architecture (React, TS, Redux, Performance)
+     * Module 3: Database Internals & Optimization (SQL Server, Indexing, MongoDB)
+     * Module 4: GenAI & Agentic Systems (RAG, LangGraph, Prompt/Loop Engineering)
+     * Module 5: Missing 25+ LPA Gaps (System Design HLD, LLD, Distributed Systems)
+     * Module 6: Cloud, DevOps & Production Readiness (Azure, Docker, K8s, CI/CD)
+     * Module 7: Project Defense & Behavioral (CollabBox, IntelliApply, Wipro)
+   - Persistent `localStorage` state tracking: `Not Started`, `In Progress`, `Mastered` for every sub-topic.
+   - Global search bar (Ctrl+K) to jump to any concept, interview question, or architecture diagram.
+
+2. Dashboard Home View:
+   - Resume Gap Analysis Matrix (What is on Ajay's resume vs. What a 25+ LPA interviewer expects).
+   - Smart Study Pattern Widget: 80/20 Pareto rule breakdown showing which topics have the highest ROI in product-based/tier-1 interviews.
+   - Recharts Radar Chart comparing current mastery across the 7 core pillars.
+
+3. Reusable Topic Learning View Component (`TopicView.tsx`):
+   Every topic rendered in this app MUST follow this exact high-signal template:
+   - **Header**: Topic Title, 25+ LPA Interview Frequency Badge (High / Medium / Must-Know), Mastery Toggle.
+   - **Tab 1: Deep Theory & Internals**: First-principles explanation (under the hood mechanics, not surface definitions).
+   - **Tab 2: Architecture & Diagrams**: Rendered Mermaid.js diagram or interactive visual flow (e.g., Request Pipeline, Memory Allocation, B-Tree Index).
+   - **Tab 3: Practical & Production Code**: Side-by-side "Naive / Junior Way" vs "25+ LPA Senior / Production Way" code blocks with comments.
+   - **Tab 4: How to Answer in Interviews**: Structured script using the Framework: [Direct Answer -> Under-the-Hood Mechanic -> Trade-off -> Real-World Example from Ajay's Resume].
+   - **Tab 5: Follow-up Trap Questions**: 3–4 trick questions senior interviewers ask to test depth.
+
+4. Create clean, strongly typed TypeScript interfaces in `src/types/study.ts` for `Module`, `Topic`, `CodeComparison`, `InterviewScript`, and `TrapQuestion`.
+
+Build the project structure, routing (or state-based view switching), persistent storage hook, Dashboard, Mermaid diagram wrapper component, and TopicView component now. Keep data mocked in separate files inside `src/data/` so we can populate deep content in the next prompts.

@@ -1,0 +1,25 @@
+Now populate `src/data/aiData.ts` with deep, production-grade AI Engineering / LLM Application content tailored specifically to Ajay's resume (**IntelliApply**: OpenAI, RAG, LangGraph, Agentic AI, Prompt/Loop Engineering).
+
+For a 25+ LPA role in 2026, interviewers do NOT just ask "What is RAG?". They ask about failure modes, latency, evaluation, cost control, and deterministic orchestration.
+
+Create detailed topics covering:
+1. **Production RAG Architecture**:
+   - Full pipeline Mermaid diagram: Ingestion -> Chunking -> Embedding -> Vector DB -> Hybrid Retrieval -> Re-ranking -> Generation.
+   - Chunking strategies (Fixed-size, Recursive, Semantic, Parent-Document Retriever) & overlap trade-offs.
+   - Hybrid Search: Combining Dense Vectors (Cosine Similarity / HNSW) with Sparse Keyword Search (BM25) using Reciprocal Rank Fusion (RRF).
+   - Cross-Encoder Re-ranking to solve "Lost in the Middle" problem.
+   - Evaluating RAG: The RAG Triad (Context Relevance, Groundedness/Faithfulness, Answer Relevance) and metrics like Recall@K, MRR.
+
+2. **LangGraph & Agentic Workflows**:
+   - Why pure chains fail and why cyclic StateGraphs (LangGraph) are needed for loops, retries, and human-in-the-loop.
+   - Mermaid `stateDiagram-v2` showing a Multi-Agent workflow (Router -> JD Analyzer Agent -> Resume Tailor Agent -> Reviewer Agent -> Loop or Finish).
+   - State management, Checkpointing (persistence), Tool Calling / Function Calling JSON schemas, and handling hallucinated tool arguments.
+   - Guardrails: Loop termination conditions (max_iterations), token budget caps, and fallback routing.
+
+3. **LLM Production Engineering & Cost/Latency Optimization**:
+   - Prompt Injection defenses & structured output enforcement (Pydantic / JSON Schema).
+   - Caching strategies: Exact Match Caching vs Semantic Caching (Redis Vector Search).
+   - Latency optimization: Streaming (SSE), Model Routing (Small fast model for routing, Frontier model for reasoning).
+   - Side-by-side code comparison: Naive single-prompt Python script vs Production LangGraph structured state machine with retry/error handling.
+
+Include senior-level interview scripts showing how Ajay should explain **IntelliApply** without sounding like he just called an OpenAI API wrapper.
