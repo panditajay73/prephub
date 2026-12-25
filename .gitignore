@@ -26,3 +26,6 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local prompt notes (do not publish)
+antigravity_prompt_*.txt

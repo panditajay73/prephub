@@ -19,6 +19,7 @@ import {
   RotateCcw,
   CalendarCheck,
   BookOpen,
+  Download,
 } from 'lucide-react';
 import type { MasteryStatus, Module, StudyLevel } from '../types/study';
 
@@ -47,6 +48,8 @@ interface SidebarProps {
   dsaProgress?: { solved: number; total: number };
   onOpenSearch: () => void;
   onResetProgress: () => void;
+  showInstallButton?: boolean;
+  onInstallApp?: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
 }
@@ -84,6 +87,8 @@ export function Sidebar({
   dsaProgress,
   onOpenSearch,
   onResetProgress,
+  showInstallButton,
+  onInstallApp,
   mobileOpen,
   onCloseMobile,
 }: SidebarProps) {
@@ -372,6 +377,23 @@ export function Sidebar({
           </button>
         </div>
       </div>
+
+      {/* Install App CTA */}
+      {showInstallButton && onInstallApp && (
+        <div className="border-t border-[#262629] px-3 py-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              onCloseMobile();
+              onInstallApp();
+            }}
+            className="flex w-full items-center justify-center gap-2 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 hover:text-emerald-200 transition"
+          >
+            <Download className="h-3.5 w-3.5 shrink-0" />
+            Install App (Phone / Tablet)
+          </button>
+        </div>
+      )}
 
       {/* Footer Reset */}
       <div className="border-t border-slate-800 px-4 py-3 flex items-center justify-between">

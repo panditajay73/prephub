@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SDE Prep Hub">
+  <rect width="512" height="512" rx="112" fill="#0A0A0B" />
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="#141416" stroke="#262629" stroke-width="8" />
+  <rect x="112" y="112" width="288" height="288" rx="64" fill="#EDEDEF" />
+  <text
+    x="256"
+    y="302"
+    text-anchor="middle"
+    font-family="Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+    font-size="146"
+    font-weight="800"
+    letter-spacing="-6"
+    fill="#0A0A0B"
+  >SH</text>
+  <circle cx="392" cy="120" r="30" fill="#0A0A0B" />
+  <circle cx="392" cy="120" r="20" fill="#22C55E" />
+</svg>

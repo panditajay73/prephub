@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CalendarCheck, Flame, Menu, Search } from 'lucide-react';
+import { CalendarCheck, Download, Flame, Menu, Search } from 'lucide-react';
 import { MODULES_DATA, PARETO_BREAKDOWN, RESUME_GAP_MATRIX } from './data/modules';
 import { useMastery } from './hooks/useMastery';
+import { useInstallPrompt } from './hooks/useInstallPrompt';
 import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
 import { TopicView } from './components/TopicView';
@@ -9,6 +10,7 @@ import { SearchModal } from './components/SearchModal';
 import { DsaHubView } from './components/DsaHubView';
 import { RoadmapView } from './components/RoadmapView';
 import { MockInterviewModal } from './components/MockInterviewModal';
+import { InstallAppModal } from './components/InstallAppModal';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -31,6 +33,7 @@ export default function App() {
 
   const { getStatus, setStatus, resetAll, getModuleStats, overallStats } =
     useMastery(MODULES_DATA);
+  const { isInstalled, isIos, helpOpen, closeHelp, triggerInstall } = useInstallPrompt();
 
   // Global Ctrl+K / Cmd+K shortcut
   useEffect(() => {
@@ -118,6 +121,8 @@ export default function App() {
         dsaProgress={dsaProgress}
         onOpenSearch={() => setSearchOpen(true)}
         onResetProgress={handleResetProgress}
+        showInstallButton={!isInstalled}
+        onInstallApp={triggerInstall}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
       />
@@ -145,19 +150,32 @@ export default function App() {
                   : ''}
               </span>
             </div>
-            <span className="sm:hidden text-sm font-semibold text-[#EDEDEF] truncate">25+ LPA Hub</span>
+            <span className="sm:hidden text-sm font-semibold text-[#EDEDEF] truncate">PrepHub</span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-2 rounded-md border border-[#262629] bg-[#141416] px-3 py-1.5 text-xs text-[#8E8E93] hover:border-[#3F3F46] hover:text-[#EDEDEF] transition"
+              className="inline-flex items-center gap-2 rounded-md border border-[#262629] bg-[#141416] px-2.5 sm:px-3 py-1.5 text-xs text-[#8E8E93] hover:border-[#3F3F46] hover:text-[#EDEDEF] transition"
               aria-label="Open search"
             >
               <Search className="h-3.5 w-3.5" />
               <span className="hidden md:inline">Search</span>
             </button>
+
+            {!isInstalled && (
+              <button
+                type="button"
+                onClick={triggerInstall}
+                className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 hover:text-emerald-200 transition"
+                aria-label="Install PrepHub as an app"
+              >
+                <Download className="h-3.5 w-3.5 shrink-0" />
+                <span className="hidden sm:inline">Install App</span>
+                <span className="sm:hidden">Install</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -231,6 +249,8 @@ export default function App() {
         onClose={() => setMockOpen(false)}
         onUpdateTopicMastery={setStatus}
       />
+
+      <InstallAppModal open={helpOpen} isIos={isIos} onClose={closeHelp} />
     </div>
   );
 }
