@@ -98,6 +98,60 @@ export interface VisualWalkthrough {
   steps: string[];
 }
 
+export interface ConceptBlockData {
+  whatItIs: string;
+  whyItMatters: string;
+  keyTakeaway: string;
+}
+
+export interface StepFlowItem {
+  step: string;
+  title: string;
+  detail: string;
+}
+
+export interface StepFlowData {
+  title?: string;
+  steps: StepFlowItem[];
+}
+
+export interface ComparisonRow {
+  criterion: string;
+  optionA: string;
+  optionB: string;
+}
+
+export interface ComparisonGridData {
+  title?: string;
+  optionALabel: string;
+  optionBLabel: string;
+  rows: ComparisonRow[];
+}
+
+export interface MetricChartSeries {
+  key: string;
+  label: string;
+  color?: string;
+}
+
+export interface MetricChartData {
+  title: string;
+  subtitle?: string;
+  type: 'bar' | 'line';
+  xKey?: string;
+  unit?: string;
+  logScale?: boolean;
+  series: MetricChartSeries[];
+  data: Record<string, string | number>[];
+}
+
+export interface TldrStripData {
+  metric: string;
+  useCase: string;
+  frequency?: string;
+  level?: string;
+}
+
 export interface Topic {
   id: string;
   moduleId: string;
@@ -107,6 +161,11 @@ export interface Topic {
   level?: StudyLevel;
   estimatedMinutes: number;
   tags: string[];
+  tldr?: TldrStripData;
+  conceptBlock?: ConceptBlockData;
+  stepFlow?: StepFlowData;
+  comparison?: ComparisonGridData;
+  metricChart?: MetricChartData;
   foundations?: TopicFoundations;
   theory: {
     summary: string;

@@ -24,8 +24,71 @@ import {
   type DsaProblem,
   type DsaStatus,
   type DsaTopicCategory,
+  type DsaVisualStep,
 } from '../data/dsaData';
+import { DSA_FOUNDATIONS, PATTERN_VISUAL_DRY_RUNS } from '../data/dsaFoundations';
 import { MermaidDiagram } from './MermaidDiagram';
+import { MetricChartBlock } from './VisualBlocks';
+
+const ALL_DSA_PATTERNS = [...DSA_FOUNDATIONS, ...DSA_PATTERNS];
+
+const BIG_O_CHART_DATA = [
+  { label: 'n=4', o1: 1, ologn: 2, on: 4, onlogn: 8, on2: 16 },
+  { label: 'n=8', o1: 1, ologn: 3, on: 8, onlogn: 24, on2: 64 },
+  { label: 'n=16', o1: 1, ologn: 4, on: 16, onlogn: 64, on2: 256 },
+  { label: 'n=32', o1: 1, ologn: 5, on: 32, onlogn: 160, on2: 1024 },
+  { label: 'n=64', o1: 1, ologn: 6, on: 64, onlogn: 384, on2: 4096 },
+];
+
+function VisualArraySteps({ steps }: { steps: DsaVisualStep[] }) {
+  return (
+    <div className="rounded-lg border border-[#262629] bg-[#111113] p-4 space-y-3">
+      <div className="flex items-center justify-between">
+        <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#EDEDEF]">
+          Step-by-Step Visual Pointer Blocks
+        </p>
+        <span className="text-[10px] font-mono text-[#8E8E93]">
+          {steps.length} states
+        </span>
+      </div>
+      <div className="space-y-3">
+        {steps.map((step, sIdx) => (
+          <div
+            key={sIdx}
+            className="rounded-md border border-[#262629] bg-[#0A0A0B] p-3 space-y-2.5"
+          >
+            <p className="text-[11px] font-mono text-[#A1A1AA]">
+              <span className="text-[#EDEDEF] font-semibold">S{sIdx + 1}:</span> {step.label}
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {step.cells.map((val, cIdx) => {
+                const isHl = step.highlight?.includes(cIdx) ?? false;
+                const ptr = step.pointers?.[cIdx];
+                return (
+                  <div key={cIdx} className="flex flex-col items-center gap-0.5 min-w-[42px]">
+                    <span className="h-3.5 text-[9px] font-mono font-bold text-emerald-400">
+                      {ptr ?? ''}
+                    </span>
+                    <div
+                      className={`w-full min-w-[42px] rounded border px-2 py-1.5 text-center font-mono text-xs font-semibold transition ${
+                        isHl
+                          ? 'border-[#EDEDEF] bg-[#EDEDEF] text-[#0A0A0B]'
+                          : 'border-[#262629] bg-[#141416] text-[#D4D4D8]'
+                      }`}
+                    >
+                      {val}
+                    </div>
+                    <span className="text-[9px] font-mono text-[#52525B]">{cIdx}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const DSA_STORAGE_KEY = 'sde-prep-hub:dsa-status:v1';
 
@@ -91,7 +154,7 @@ interface DsaHubViewProps {
 
 export function DsaHubView({ onStatusMapChange }: DsaHubViewProps) {
   const [mode, setMode] = useState<ViewMode>('pattern');
-  const [selectedPatternId, setSelectedPatternId] = useState<string>(DSA_PATTERNS[0].id);
+  const [selectedPatternId, setSelectedPatternId] = useState<string>(ALL_DSA_PATTERNS[0].id);
   const [selectedTopic, setSelectedTopic] = useState<DsaTopicCategory>('Arrays');
   const [codeLang, setCodeLang] = useState<CodeLang>('python');
   const [diffFilter, setDiffFilter] = useState<'All' | DsaDifficulty>('All');
@@ -107,7 +170,7 @@ export function DsaHubView({ onStatusMapChange }: DsaHubViewProps) {
 
   const allProblems = useMemo<DsaProblem[]>(() => {
     const map = new Map<string, DsaProblem>();
-    for (const pat of DSA_PATTERNS) {
+    for (const pat of ALL_DSA_PATTERNS) {
       for (const prob of pat.problems) {
         if (!map.has(prob.id)) map.set(prob.id, prob);
       }
@@ -146,7 +209,7 @@ export function DsaHubView({ onStatusMapChange }: DsaHubViewProps) {
   };
 
   const activePattern =
-    DSA_PATTERNS.find((p) => p.id === selectedPatternId) ?? DSA_PATTERNS[0];
+    ALL_DSA_PATTERNS.find((p) => p.id === selectedPatternId) ?? ALL_DSA_PATTERNS[0];
 
   const topicProblems = useMemo(
     () => allProblems.filter((p) => p.topics.includes(selectedTopic)),
@@ -154,7 +217,7 @@ export function DsaHubView({ onStatusMapChange }: DsaHubViewProps) {
   );
 
   const relatedPatternsForTopic = useMemo(
-    () => DSA_PATTERNS.filter((pat) => pat.topics.includes(selectedTopic)),
+    () => ALL_DSA_PATTERNS.filter((pat) => pat.topics.includes(selectedTopic)),
     [selectedTopic]
   );
 
@@ -254,37 +317,73 @@ export function DsaHubView({ onStatusMapChange }: DsaHubViewProps) {
         </div>
       </div>
 
-      {/* Selector Rail */}
+      {/* Big-O Visual Complexity Chart */}
+      <MetricChartBlock
+        data={{
+          title: 'Big-O Growth Curve Comparison (Operations vs Input Size n)',
+          subtitle:
+            'Why optimizing from O(n²) to O(n log n) or O(n) matters — at n=64, O(n²) already does 4,096 steps vs 64 for O(n).',
+          type: 'line',
+          series: [
+            { key: 'o1', label: 'O(1)', color: '#22C55E' },
+            { key: 'ologn', label: 'O(log n)', color: '#EDEDEF' },
+            { key: 'on', label: 'O(n)', color: '#A1A1AA' },
+            { key: 'onlogn', label: 'O(n log n)', color: '#71717A' },
+            { key: 'on2', label: 'O(n²)', color: '#EF4444' },
+          ],
+          data: BIG_O_CHART_DATA,
+        }}
+      />
+
+      {/* Selector Rail: 0 -> 1 Foundations + Classic Patterns */}
       {mode === 'pattern' ? (
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {DSA_PATTERNS.map((pat) => {
-            const solvedInPat = pat.problems.filter((p) => statusMap[p.id] === 'solved').length;
-            const active = pat.id === activePattern.id;
-            return (
-              <button
-                key={pat.id}
-                type="button"
-                onClick={() => setSelectedPatternId(pat.id)}
-                className={`shrink-0 rounded-xl border px-3.5 py-2.5 text-left transition ${
-                  active
-                    ? 'border-emerald-400/70 bg-emerald-500/15 text-white'
-                    : 'border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white'
-                }`}
-              >
-                <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                  <span>P{pat.number}</span>
-                  <span
-                    className={
-                      solvedInPat === pat.problems.length ? 'text-emerald-400 font-bold' : ''
-                    }
+        <div className="space-y-2">
+          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-[#8E8E93]">
+            <span className="text-emerald-400 font-semibold">0 → 1 Foundations</span>
+            <span>·</span>
+            <span>Then move to Patterns P1+</span>
+          </div>
+          <div className="flex gap-2 overflow-x-auto pb-1">
+            {ALL_DSA_PATTERNS.map((pat, idx) => {
+              const solvedInPat = pat.problems.filter((p) => statusMap[p.id] === 'solved').length;
+              const active = pat.id === activePattern.id;
+              const isBoundary = idx === DSA_FOUNDATIONS.length;
+              return (
+                <div key={pat.id} className="flex items-stretch gap-2 shrink-0">
+                  {isBoundary && (
+                    <div className="w-px bg-[#262629] my-1" aria-hidden="true" />
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPatternId(pat.id)}
+                    className={`shrink-0 rounded-lg border px-3.5 py-2 text-left transition ${
+                      active
+                        ? 'border-[#EDEDEF] bg-[#1A1A1D] text-[#EDEDEF]'
+                        : pat.isFoundation
+                          ? 'border-emerald-500/25 bg-[#111113] text-[#D4D4D8] hover:border-emerald-500/50'
+                          : 'border-[#262629] bg-[#141416] text-[#A1A1AA] hover:border-[#3F3F46] hover:text-[#EDEDEF]'
+                    }`}
                   >
-                    {solvedInPat}/{pat.problems.length}
-                  </span>
+                    <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-[#8E8E93]">
+                      <span className={pat.isFoundation ? 'text-emerald-400 font-semibold' : ''}>
+                        {pat.isFoundation ? `F${idx + 1}` : `P${pat.number}`}
+                      </span>
+                      <span
+                        className={
+                          solvedInPat === pat.problems.length ? 'text-emerald-400 font-bold' : ''
+                        }
+                      >
+                        {solvedInPat}/{pat.problems.length}
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold mt-0.5 whitespace-nowrap">
+                      {pat.shortTitle}
+                    </p>
+                  </button>
                 </div>
-                <p className="text-xs font-semibold mt-0.5 whitespace-nowrap">{pat.shortTitle}</p>
-              </button>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       ) : (
         <div className="flex flex-wrap gap-2">
@@ -370,7 +469,15 @@ export function DsaHubView({ onStatusMapChange }: DsaHubViewProps) {
                   </div>
                 </div>
 
-                {/* Visual Dry-Run Diagram */}
+                {/* Visual Dry-Run: Pointer Array Blocks + Mermaid Trace */}
+                {(() => {
+                  const visualSteps =
+                    featured.dryRunVisual ?? PATTERN_VISUAL_DRY_RUNS[featured.id];
+                  return visualSteps && visualSteps.length > 0 ? (
+                    <VisualArraySteps steps={visualSteps} />
+                  ) : null;
+                })()}
+
                 <MermaidDiagram
                   title="Visual Dry-Run Trace"
                   caption={featured.dryRunCaption}

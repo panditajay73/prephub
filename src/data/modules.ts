@@ -8,6 +8,13 @@ import { CLOUD_DEVOPS_TOPICS } from './cloudDevOpsData';
 import { PYTHON_TOPICS } from './pythonData';
 import { PROJECT_DEFENSE_TOPICS } from './projectDefenseData';
 import { FOUNDATIONS_TOPICS } from './foundationsData';
+import { BACKEND_BEGINNER_TOPICS } from './beginner/backendBasics';
+import { FRONTEND_BEGINNER_TOPICS } from './beginner/frontendBasics';
+import { DATABASE_BEGINNER_TOPICS } from './beginner/databaseBasics';
+import { PYTHON_BEGINNER_TOPICS } from './beginner/pythonBasics';
+import { AI_BEGINNER_TOPICS } from './beginner/aiBasics';
+import { SYSTEM_DESIGN_BEGINNER_TOPICS } from './beginner/systemDesignBasics';
+import { CLOUD_DEVOPS_BEGINNER_TOPICS } from './beginner/cloudDevOpsBasics';
 import { enrichTopics } from './topicEnrichments';
 
 export const MODULES_DATA: Module[] = [
@@ -35,7 +42,7 @@ export const MODULES_DATA: Module[] = [
     accentColor: '#A1A1AA',
     interviewWeight: 95,
     roiTier: 'Tier 1 (80/20 Core)',
-    topics: enrichTopics(BACKEND_TOPICS),
+    topics: [...BACKEND_BEGINNER_TOPICS, ...enrichTopics(BACKEND_TOPICS)],
   },
   {
     id: 'm2-frontend',
@@ -48,7 +55,7 @@ export const MODULES_DATA: Module[] = [
     accentColor: '#A1A1AA',
     interviewWeight: 85,
     roiTier: 'Tier 1 (80/20 Core)',
-    topics: enrichTopics(FRONTEND_TOPICS),
+    topics: [...FRONTEND_BEGINNER_TOPICS, ...enrichTopics(FRONTEND_TOPICS)],
   },
   {
     id: 'm3-database',
@@ -61,7 +68,7 @@ export const MODULES_DATA: Module[] = [
     accentColor: '#A1A1AA',
     interviewWeight: 92,
     roiTier: 'Tier 1 (80/20 Core)',
-    topics: enrichTopics(DATABASE_TOPICS),
+    topics: [...DATABASE_BEGINNER_TOPICS, ...enrichTopics(DATABASE_TOPICS)],
   },
   {
     id: 'm4-genai',
@@ -74,7 +81,7 @@ export const MODULES_DATA: Module[] = [
     accentColor: '#A1A1AA',
     interviewWeight: 82,
     roiTier: 'Tier 2 (Differentiator)',
-    topics: enrichTopics(AI_TOPICS),
+    topics: [...AI_BEGINNER_TOPICS, ...enrichTopics(AI_TOPICS)],
   },
   {
     id: 'm5-system-design',
@@ -87,7 +94,7 @@ export const MODULES_DATA: Module[] = [
     accentColor: '#EDEDEF',
     interviewWeight: 98,
     roiTier: 'Tier 1 (80/20 Core)',
-    topics: enrichTopics(SYSTEM_DESIGN_TOPICS),
+    topics: [...SYSTEM_DESIGN_BEGINNER_TOPICS, ...enrichTopics(SYSTEM_DESIGN_TOPICS)],
   },
   {
     id: 'm6-cloud',
@@ -100,7 +107,7 @@ export const MODULES_DATA: Module[] = [
     accentColor: '#A1A1AA',
     interviewWeight: 78,
     roiTier: 'Tier 2 (Differentiator)',
-    topics: enrichTopics(CLOUD_DEVOPS_TOPICS),
+    topics: [...CLOUD_DEVOPS_BEGINNER_TOPICS, ...enrichTopics(CLOUD_DEVOPS_TOPICS)],
   },
   {
     id: 'm7-behavioral',
@@ -126,7 +133,7 @@ export const MODULES_DATA: Module[] = [
     accentColor: '#A1A1AA',
     interviewWeight: 80,
     roiTier: 'Tier 2 (Differentiator)',
-    topics: enrichTopics(PYTHON_TOPICS),
+    topics: [...PYTHON_BEGINNER_TOPICS, ...enrichTopics(PYTHON_TOPICS)],
   },
 ];
 

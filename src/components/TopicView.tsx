@@ -13,7 +13,6 @@ import {
   ChevronRight,
   Flame,
   Lightbulb,
-  Brain,
   ShieldAlert,
   Briefcase,
   Scale,
@@ -34,9 +33,24 @@ import {
   CartesianGrid,
   Legend,
 } from 'recharts';
-import type { InterviewFrequency, MasteryStatus, Module, Topic } from '../types/study';
+import type {
+  ConceptBlockData,
+  InterviewFrequency,
+  MasteryStatus,
+  Module,
+  StepFlowData,
+  TldrStripData,
+  Topic,
+} from '../types/study';
 import { MermaidDiagram } from './MermaidDiagram';
 import { CodeComparisonView } from './CodeBlock';
+import {
+  ComparisonGrid,
+  ConceptBlock,
+  MetricChartBlock,
+  StepFlowBlock,
+  TLDRStrip,
+} from './VisualBlocks';
 
 type TabKey = 'theory' | 'diagrams' | 'code' | 'script' | 'traps';
 
@@ -257,82 +271,124 @@ export function TopicView({
 
       {/* Tab Content */}
       <div className="space-y-5">
-        {/* TAB 1: Deep Theory & Internals */}
-        {activeTab === 'theory' && (
-          <div className="space-y-4">
-            {topic.foundations && (
-              <div className="rounded-lg border border-[#262629] bg-[#111113] p-5 space-y-3">
-                <div className="flex items-center justify-between gap-2 border-b border-[#262629] pb-2.5">
-                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-400">
-                    0 → 1 Foundations Primer
-                  </span>
-                  <span className="text-[10px] font-mono text-slate-400">Start here if new</span>
-                </div>
-                <p className="text-sm leading-relaxed text-[#EDEDEF]">
-                  <span className="font-semibold text-slate-300">Mental Model: </span>
-                  {topic.foundations.mentalModel}
-                </p>
-                <div className="rounded-md border border-[#262629] bg-[#0A0A0B] px-3 py-2 font-mono text-xs text-slate-200 overflow-x-auto">
-                  {topic.foundations.coreSyntax}
-                </div>
-                <p className="text-xs text-rose-300">
-                  <span className="font-semibold uppercase tracking-wide text-[10px]">Common Mistake: </span>
-                  {topic.foundations.commonMistake}
-                </p>
-              </div>
-            )}
+        {/* TAB 1: Deep Theory & Internals (Visual Building Blocks) */}
+        {activeTab === 'theory' && (() => {
+          const tldrData: TldrStripData = topic.tldr ?? {
+            metric: topic.codeComparisons[0]?.senior.complexityOrImpact ?? `~${topic.estimatedMinutes} min study`,
+            useCase: topic.subtitle,
+            frequency: topic.frequency,
+            level:
+              topic.level === 'Advanced (25+ LPA)'
+                ? 'Advanced · 25+ LPA'
+                : topic.level ?? 'Intermediate',
+          };
 
-            <div className="rounded-lg border border-[#262629] bg-[#141416] p-5">
-              <div className="flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                <Brain className="h-3.5 w-3.5" />
-                First-Principles Executive Summary
-              </div>
-              <p className="text-sm leading-relaxed text-[#EDEDEF]">{topic.theory.summary}</p>
-            </div>
+          const conceptData: ConceptBlockData = topic.conceptBlock ?? {
+            whatItIs: topic.theory.summary,
+            whyItMatters:
+              topic.interviewScript.tradeOff ||
+              topic.foundations?.mentalModel ||
+              'High-signal concept tested across technical and architecture rounds.',
+            keyTakeaway:
+              topic.codeComparisons[0]?.keyTakeaway ||
+              topic.interviewScript.directAnswer,
+          };
 
-            {topic.theory.sections.map((section, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-3"
-              >
-                <h3 className="text-base font-semibold text-white flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-800 font-mono text-xs text-indigo-300 border border-slate-700">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  {section.heading}
-                </h3>
-                <p className="text-sm leading-relaxed text-slate-300">{section.content}</p>
-                {section.bulletPoints && section.bulletPoints.length > 0 && (
-                  <ul className="space-y-2 pt-1">
-                    {section.bulletPoints.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2.5 text-sm text-slate-300">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
-                        <span className="leading-relaxed">{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {section.callout && (
-                  <div
-                    className={`mt-2 rounded-lg border p-3.5 text-xs leading-relaxed ${
-                      section.callout.type === 'warning'
-                        ? 'border-amber-500/30 bg-amber-950/20 text-amber-100'
-                        : section.callout.type === 'mental-model'
-                          ? 'border-emerald-500/30 bg-emerald-950/20 text-emerald-100'
-                          : 'border-indigo-500/30 bg-indigo-950/20 text-indigo-100'
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5 font-semibold mb-1">
-                      <Lightbulb className="h-3.5 w-3.5" />
-                      {section.callout.title}
-                    </div>
-                    <p className="opacity-90">{section.callout.text}</p>
+          const stepFlowData: StepFlowData | undefined =
+            topic.stepFlow ??
+            (topic.visualWalkthrough && topic.visualWalkthrough.steps.length > 0
+              ? {
+                  title: topic.visualWalkthrough.title,
+                  steps: topic.visualWalkthrough.steps.slice(0, 4).map((text, idx) => ({
+                    step: `Step ${idx + 1}`,
+                    title: text.split(/[:—–]/)[0].slice(0, 42),
+                    detail: text,
+                  })),
+                }
+              : undefined);
+
+          return (
+            <div className="space-y-4">
+              <TLDRStrip data={tldrData} />
+              <ConceptBlock data={conceptData} />
+
+              {stepFlowData && <StepFlowBlock data={stepFlowData} />}
+              {topic.comparison && <ComparisonGrid data={topic.comparison} />}
+              {topic.metricChart && <MetricChartBlock data={topic.metricChart} />}
+
+              {topic.foundations && (
+                <div className="rounded-lg border border-[#262629] bg-[#111113] p-4 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#262629] pb-2">
+                    <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-400">
+                      0 → 1 Mental Model &amp; Quick Syntax
+                    </span>
+                    <span className="text-[10px] font-mono text-[#8E8E93]">Start here if new</span>
                   </div>
-                )}
+                  <p className="text-xs md:text-sm leading-relaxed text-[#D4D4D8]">
+                    {topic.foundations.mentalModel}
+                  </p>
+                  <div className="rounded-md border border-[#262629] bg-[#0A0A0B] px-3 py-2 font-mono text-xs text-[#EDEDEF] overflow-x-auto">
+                    {topic.foundations.coreSyntax}
+                  </div>
+                  <p className="text-xs text-rose-300">
+                    <span className="font-mono font-semibold uppercase text-[10px]">Common Mistake: </span>
+                    {topic.foundations.commonMistake}
+                  </p>
+                </div>
+              )}
+
+              {/* Structured Deep-Dive Cards */}
+              <div className="grid grid-cols-1 gap-3">
+                {topic.theory.sections.map((section, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-lg border border-[#262629] bg-[#141416] p-4 md:p-5 space-y-2.5"
+                  >
+                    <h3 className="text-sm md:text-base font-semibold text-[#EDEDEF] flex items-center gap-2.5">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-[#262629] bg-[#0A0A0B] font-mono text-[11px] text-[#A1A1AA]">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      {section.heading}
+                    </h3>
+                    <p className="text-xs md:text-sm leading-relaxed text-[#A1A1AA]">
+                      {section.content}
+                    </p>
+                    {section.bulletPoints && section.bulletPoints.length > 0 && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
+                        {section.bulletPoints.map((pt, pIdx) => (
+                          <div
+                            key={pIdx}
+                            className="flex items-start gap-2 rounded-md border border-[#262629] bg-[#0A0A0B] px-3 py-2 text-xs text-[#D4D4D8]"
+                          >
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22C55E]" />
+                            <span className="leading-relaxed">{pt}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {section.callout && (
+                      <div
+                        className={`mt-1 rounded-md border p-3 text-xs leading-relaxed ${
+                          section.callout.type === 'warning'
+                            ? 'border-amber-500/30 bg-amber-950/15 text-amber-200'
+                            : section.callout.type === 'mental-model'
+                              ? 'border-emerald-500/30 bg-emerald-950/15 text-emerald-200'
+                              : 'border-[#3F3F46] bg-[#111113] text-[#D4D4D8]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-1.5 font-semibold mb-0.5">
+                          <Lightbulb className="h-3.5 w-3.5" />
+                          {section.callout.title}
+                        </div>
+                        <p className="opacity-90">{section.callout.text}</p>
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        )}
+            </div>
+          );
+        })()}
 
         {/* TAB 2: Architecture & Diagrams */}
         {activeTab === 'diagrams' && (

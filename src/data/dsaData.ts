@@ -25,9 +25,17 @@ export interface DsaProblem {
   topics: DsaTopicCategory[];
 }
 
+export interface DsaVisualStep {
+  label: string;
+  cells: string[];
+  pointers?: Record<number, string>;
+  highlight?: number[];
+}
+
 export interface DsaPattern {
   id: string;
   number: number;
+  isFoundation?: boolean;
   title: string;
   shortTitle: string;
   tagline: string;
@@ -36,6 +44,7 @@ export interface DsaPattern {
   complexityNote: string;
   dryRunMermaid: string;
   dryRunCaption: string;
+  dryRunVisual?: DsaVisualStep[];
   pythonTemplate: string;
   csharpTemplate: string;
   youtubeTitle: string;
@@ -76,6 +85,26 @@ export const DSA_PATTERNS: DsaPattern[] = [
     ],
     complexityNote: 'Typically O(n) Time · O(1) Space (O(n log n) if sorting first)',
     dryRunCaption: 'Converging L/R pointers move the bottleneck side inward so no valid optimal pair is skipped.',
+    dryRunVisual: [
+      {
+        label: 'Start: L=0(1), R=8(7) → Area = min(1,7)×8 = 8 → move L++',
+        cells: ['1', '8', '6', '2', '5', '4', '8', '3', '7'],
+        pointers: { 0: 'L', 8: 'R' },
+        highlight: [0, 8],
+      },
+      {
+        label: 'Best: L=1(8), R=8(7) → Area = min(8,7)×7 = 49 (MAX) → move R--',
+        cells: ['1', '8', '6', '2', '5', '4', '8', '3', '7'],
+        pointers: { 1: 'L', 8: 'R' },
+        highlight: [1, 8],
+      },
+      {
+        label: 'Next: L=1(8), R=7(3) → Area = 18 → continue until L >= R',
+        cells: ['1', '8', '6', '2', '5', '4', '8', '3', '7'],
+        pointers: { 1: 'L', 7: 'R' },
+        highlight: [1, 7],
+      },
+    ],
     dryRunMermaid: `flowchart LR
   S0["[1, 8, 6, 2, 5, 4, 8, 3, 7] | L=0(1), R=8(7) -> Area=8"] --> S1["h[L]<h[R] so L++ -> L=1(8), R=8(7) -> Area=49 (MAX)"]
   S1 --> S2["h[R]<h[L] so R-- -> L=1(8), R=7(3) -> Area=18"]

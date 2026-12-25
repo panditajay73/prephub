@@ -76,9 +76,9 @@ export function Dashboard({
       <div className="rounded-lg border border-[#262629] bg-[#141416] p-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              High-Density Preparation Command Center
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-[#262629] bg-[#0A0A0B] px-2.5 py-1 text-[11px] font-mono text-[#A1A1AA]">
+              <Sparkles className="h-3 w-3 text-[#22C55E]" />
+              0 → 25+ LPA Interview Command Center
             </div>
             <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#EDEDEF]">
               SDE Interview Prep Hub (0 → 25+ LPA)
@@ -89,39 +89,39 @@ export function Dashboard({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
-            <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+            <div className="rounded-md border border-[#262629] bg-[#0A0A0B] px-4 py-3">
+              <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8E93]">
                 Readiness
               </p>
-              <p className="mt-1 text-2xl font-bold font-mono text-emerald-400">
+              <p className="mt-1 text-2xl font-bold font-mono text-[#22C55E]">
                 {overallStats.weightedScore}%
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                <CheckCircle2 className="h-3 w-3 text-emerald-400" />
+            <div className="rounded-md border border-[#262629] bg-[#0A0A0B] px-4 py-3">
+              <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8E93] flex items-center gap-1">
+                <CheckCircle2 className="h-3 w-3 text-[#22C55E]" />
                 Mastered
               </p>
-              <p className="mt-1 text-2xl font-bold font-mono text-white">
+              <p className="mt-1 text-2xl font-bold font-mono text-[#EDEDEF]">
                 {overallStats.mastered}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                <Clock className="h-3 w-3 text-indigo-400" />
+            <div className="rounded-md border border-[#262629] bg-[#0A0A0B] px-4 py-3">
+              <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8E93] flex items-center gap-1">
+                <Clock className="h-3 w-3 text-[#A1A1AA]" />
                 Active
               </p>
-              <p className="mt-1 text-2xl font-bold font-mono text-indigo-300">
+              <p className="mt-1 text-2xl font-bold font-mono text-[#EDEDEF]">
                 {overallStats.inProgress}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                <Target className="h-3 w-3 text-slate-400" />
+            <div className="rounded-md border border-[#262629] bg-[#0A0A0B] px-4 py-3">
+              <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8E93] flex items-center gap-1">
+                <Target className="h-3 w-3 text-[#A1A1AA]" />
                 Total
               </p>
-              <p className="mt-1 text-2xl font-bold font-mono text-slate-200">
+              <p className="mt-1 text-2xl font-bold font-mono text-[#EDEDEF]">
                 {overallStats.total}
               </p>
             </div>
@@ -162,17 +162,17 @@ export function Dashboard({
                 <Radar
                   name="25+ LPA Target"
                   dataKey="target"
-                  stroke="#6366f1"
-                  fill="#6366f1"
-                  fillOpacity={0.18}
+                  stroke="#71717A"
+                  fill="#71717A"
+                  fillOpacity={0.14}
                   strokeDasharray="4 4"
                 />
                 <Radar
                   name="Your Mastery"
                   dataKey="current"
-                  stroke="#34d399"
-                  fill="#34d399"
-                  fillOpacity={0.35}
+                  stroke="#22C55E"
+                  fill="#22C55E"
+                  fillOpacity={0.28}
                 />
                 <Tooltip
                   contentStyle={{
@@ -232,15 +232,15 @@ export function Dashboard({
                 <Bar
                   dataKey="interviewRoiPercent"
                   name="Interview ROI %"
-                  fill="#34d399"
-                  radius={[0, 4, 4, 0]}
+                  fill="#EDEDEF"
+                  radius={[0, 3, 3, 0]}
                   barSize={10}
                 />
                 <Bar
                   dataKey="effortPercent"
                   name="Study Effort %"
-                  fill="#6366f1"
-                  radius={[0, 4, 4, 0]}
+                  fill="#52525B"
+                  radius={[0, 3, 3, 0]}
                   barSize={10}
                 />
               </BarChart>
